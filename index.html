@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nat.fits ✦ daily fits, by season</title>
+    <meta name="description" content="UK girl, daily fits by season. Soft girl aesthetic capsule wardrobes — summer, autumn, winter, spring. AI-generated content.">
+    <meta property="og:title" content="nat.fits ✦ daily fits, by season">
+    <meta property="og:description" content="Soft girl daily fits, organised by season. Shop the looks.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #fbf3ea;
+            --text: #5a463a;
+            --text-soft: #6b5443;
+            --muted: #b89580;
+            --muted-soft: #c9a994;
+            --accent: #e89a8e;
+            --accent-warm: #b07a4e;
+            --gold: #d4a574;
+            --border: #ecd9c0;
+            --card-bg: rgba(255, 255, 255, 0.55);
+            --card-bg-active: rgba(255, 255, 255, 0.95);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 20% 8%, rgba(244, 209, 209, 0.4), transparent 50%),
+                radial-gradient(circle at 80% 92%, rgba(238, 220, 196, 0.4), transparent 50%),
+                radial-gradient(circle at 90% 30%, rgba(255, 230, 230, 0.25), transparent 40%);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px 40px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative;
+            width: 100%;
+            text-align: center;
+            padding: 30px 20px 38px;
+            background: linear-gradient(180deg, rgba(255, 240, 230, 0.6) 0%, rgba(255, 220, 215, 0.4) 100%);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(232, 154, 142, 0.25), transparent 70%);
+            filter: blur(20px);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.2), transparent 70%);
+            filter: blur(20px);
+        }
+
+        .brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 3.2rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            color: var(--text);
+            text-transform: lowercase;
+            position: relative;
+        }
+
+        .brand-tagline {
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.35em;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-top: 8px;
+            position: relative;
+        }
+
+        .brand-story {
+            margin-top: 16px;
+            font-size: 0.78rem;
+            color: var(--text-soft);
+            line-height: 1.6;
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            position: relative;
+            max-width: 320px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .season-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 18px;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(212, 165, 116, 0.4);
+            border-radius: 100px;
+            backdrop-filter: blur(8px);
+            position: relative;
+        }
+
+        .season-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px rgba(232, 154, 142, 0.5);
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(1.2); }
+        }
+
+        .season-text {
+            font-size: 0.62rem;
+            letter-spacing: 0.3em;
+            color: #8a6a55;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* ── STATS BAR ── */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            backdrop-filter: blur(8px);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem;
+            color: var(--accent-warm);
+            font-weight: 500;
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.55rem;
+            color: var(--muted);
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            margin-top: 6px;
+            display: block;
+        }
+
+        .stat-divider {
+            width: 1px;
+            background: var(--border);
+            align-self: stretch;
+        }
+
+        /* ── FEATURED DROP ── */
+        .featured-drop {
+            position: relative;
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, rgba(255, 240, 220, 0.6), rgba(244, 209, 209, 0.4));
+            border: 1px solid rgba(232, 154, 142, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .featured-drop::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+        }
+
+        .featured-label {
+            font-size: 0.55rem;
+            color: var(--accent);
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .featured-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .featured-desc {
+            font-size: 0.75rem;
+            color: var(--text-soft);
+            line-height: 1.55;
+            margin-top: 8px;
+        }
+
+        .featured-cta {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.65rem;
+            color: var(--accent-warm);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent-warm);
+            padding-bottom: 2px;
+            transition: color 0.3s ease;
+        }
+
+        .featured-cta:hover { color: var(--accent); }
+
+        /* ── SOCIALS ── */
+        .socials {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: lowercase;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover { color: var(--gold); }
+
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            border: 1px solid #e8d5be;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover .social-icon {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.85);
+            transform: translateY(-2px);
+        }
+
+        .social-icon svg { width: 16px; height: 16px; fill: currentColor; }
+
+        .divider {
+            width: 50px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .section-label {
+            font-size: 0.58rem;
+            letter-spacing: 0.35em;
+            color: var(--muted-soft);
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        /* ── SEASON CARDS ── */
+        .season-cards {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .season-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            backdrop-filter: blur(4px);
+            min-height: 140px;
+            text-align: center;
+        }
+
+        .season-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(232, 154, 142, 0.1), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .season-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(232, 154, 142, 0.18);
+        }
+
+        .season-card:hover::before { opacity: 1; }
+
+        .season-card.active {
+            background: var(--card-bg-active);
+            border-color: var(--accent);
+            box-shadow: 0 12px 28px rgba(232, 154, 142, 0.25);
+        }
+
+        .season-card.active::before { opacity: 1; }
+
+        .season-icon {
+            font-size: 1.8rem;
+            margin-bottom: 6px;
+            position: relative;
+        }
+
+        .season-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--text-soft);
+            font-weight: 400;
+            position: relative;
+        }
+
+        .season-year {
+            font-size: 0.55rem;
+            letter-spacing: 0.3em;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-top: 4px;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .season-count {
+            font-size: 0.6rem;
+            color: var(--muted-soft);
+            margin-top: 6px;
+            font-style: italic;
+            position: relative;
+        }
+
+        .season-card.active .season-count { color: var(--accent); }
+
+        .current-tag {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 0.5rem;
+            letter-spacing: 0.2em;
+            color: var(--accent-warm);
+            background: rgba(255, 240, 220, 0.9);
+            padding: 3px 8px;
+            border-radius: 100px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* ── OUTFITS PANEL ── */
+        .outfits-panel {
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .outfits-panel.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .season-divider-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--accent-warm);
+            text-align: center;
+            margin: 4px 0 12px;
+            letter-spacing: 0.05em;
+        }
+
+        .outfit-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 12px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .outfit-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 20px rgba(232, 154, 142, 0.15);
+        }
+
+        .outfit-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .outfit-card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--text-soft);
+            letter-spacing: 0.02em;
+        }
+
+        .outfit-card-num {
+            font-size: 0.55rem;
+            color: var(--muted-soft);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .outfit-card-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 18px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--text-soft);
+            font-size: 0.72rem;
+            letter-spacing: 0.15em;
+            text-transform: lowercase;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--accent);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .link-btn:hover {
+            background: rgba(255, 255, 255, 0.85);
+            border-color: var(--accent);
+            color: var(--accent-warm);
+            transform: translateX(3px);
+        }
+
+        .link-btn:hover::before { transform: scaleY(1); }
+
+        .link-btn-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .platform-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.7;
+            flex-shrink: 0;
+        }
+
+        .link-btn-arrow {
+            font-size: 0.85rem;
+            color: var(--muted-soft);
+            transition: all 0.3s ease;
+        }
+
+        .link-btn:hover .link-btn-arrow {
+            color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .coming-soon {
+            text-align: center;
+            padding: 50px 24px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+        }
+
+        .coming-soon-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--accent-warm);
+            margin-bottom: 8px;
+        }
+
+        .coming-soon-text {
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            color: var(--muted);
+            text-transform: uppercase;
+            line-height: 1.7;
+        }
+
+        .coming-soon-teaser {
+            margin-top: 16px;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--muted-soft);
+            text-transform: lowercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── EMAIL BLOCK ── */
+        .email-block {
+            width: 100%;
+            margin-top: 8px;
+            padding: 26px 22px;
+            background: linear-gradient(135deg, rgba(255, 240, 220, 0.6), rgba(244, 209, 209, 0.3));
+            border: 1px solid rgba(232, 154, 142, 0.3);
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .email-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 0 0 4px 4px;
+        }
+
+        .email-block-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .email-block-sub {
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .email-block-perks {
+            font-size: 0.7rem;
+            color: var(--text-soft);
+            margin-bottom: 16px;
+            line-height: 1.6;
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 8px;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 12px 14px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .email-input:focus { border-color: var(--accent); }
+        .email-input::placeholder { color: var(--muted-soft); }
+
+        .email-btn {
+            padding: 12px 18px;
+            background: var(--accent-warm);
+            color: var(--bg);
+            border: none;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-weight: 500;
+        }
+
+        .email-btn:hover { background: #8a5e3a; }
+
+        /* ── FOOTER ── */
+        .footer {
+            font-size: 0.58rem;
+            color: var(--muted-soft);
+            letter-spacing: 0.2em;
+            text-align: center;
+            margin-top: 8px;
+            line-height: 1.8;
+        }
+
+        .ai-tag {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 0.55rem;
+            color: var(--gold);
+            letter-spacing: 0.3em;
+        }
+
+        /* ── SCROLL ANIMATIONS ── */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- HERO -->
+        <div class="hero">
+            <div class="brand-name">nat.fits</div>
+            <div class="brand-tagline">daily fits &middot; by season</div>
+            <div class="brand-story">soft girl uniforms, curated seasonally. shoppable, uk-based, dropping weekly.</div>
+            <div class="season-badge">
+                <span class="season-dot"></span>
+                <span class="season-text">now posting &middot; summer ✦ 26</span>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats fade-in-up">
+            <div class="stat">
+                <span class="stat-number">04</span>
+                <span class="stat-label">seasons</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-number">06</span>
+                <span class="stat-label">summer looks</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-number">uk</span>
+                <span class="stat-label">based</span>
+            </div>
+        </div>
+
+        <!-- FEATURED THIS WEEK -->
+        <div class="featured-drop fade-in-up">
+            <div class="featured-label">✦ this week's drop</div>
+            <div class="featured-title">soft summer cafe</div>
+            <div class="featured-desc">cream cropped cardigan, linen wide-leg trousers, woven straw bag. the saturday morning uniform we're committing to.</div>
+            <a class="featured-cta" href="#summer-panel">shop the look →</a>
+        </div>
+
+        <!-- SOCIALS -->
+        <div class="socials fade-in-up">
+            <a class="social-link" href="https://tiktok.com/@nat.fits" target="_blank" rel="noopener">
+                <div class="social-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.54V6.78a4.85 4.85 0 01-1.02-.09z"/>
+                    </svg>
+                </div>
+                @nat.fits
+            </a>
+            <a class="social-link" href="https://instagram.com/nat.fits_" target="_blank" rel="noopener">
+                <div class="social-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </div>
+                @nat.fits_
+            </a>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-label fade-in-up">shop by season</div>
+
+        <!-- SEASON CARDS -->
+        <div class="season-cards fade-in-up">
+            <div class="season-card active" data-season="summer">
+                <span class="current-tag">now</span>
+                <div class="season-icon">☀️</div>
+                <div class="season-name">summer</div>
+                <div class="season-year">✦ 26</div>
+                <div class="season-count">6 looks</div>
+            </div>
+            <div class="season-card" data-season="autumn">
+                <div class="season-icon">🍂</div>
+                <div class="season-name">autumn</div>
+                <div class="season-year">✦ 26</div>
+                <div class="season-count">coming soon</div>
+            </div>
+            <div class="season-card" data-season="winter">
+                <div class="season-icon">❄️</div>
+                <div class="season-name">winter</div>
+                <div class="season-year">✦ 26</div>
+                <div class="season-count">coming soon</div>
+            </div>
+            <div class="season-card" data-season="spring">
+                <div class="season-icon">🌸</div>
+                <div class="season-name">spring</div>
+                <div class="season-year">✦ 27</div>
+                <div class="season-count">coming soon</div>
+            </div>
+        </div>
+
+        <!-- SUMMER -->
+        <div class="outfits-panel active" data-panel="summer" id="summer-panel">
+            <div class="season-divider-label">summer ✦ 26 &mdash; the looks</div>
+
+            <div class="outfit-card">
+                <div class="outfit-card-header">
+                    <span class="outfit-card-title">tomato girl summer 🍅</span>
+                    <span class="outfit-card-num">01</span>
+                </div>
+                <div class="outfit-card-items">
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>white ribbed crop tank</div><span class="link-btn-arrow">→</span></a>
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>red gingham mini skirt</div><span class="link-btn-arrow">→</span></a>
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>adidas samba og</div><span class="link-btn-arrow">→</span></a>
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>tan leather mini bag</div><span class="link-btn-arrow">→</span></a>
+                </div>
+            </div>
+
+            <div class="outfit-card">
+                <div class="outfit-card-header">
+                    <span class="outfit-card-title">sambas terrace girl 👟</span>
+                    <span class="outfit-card-num">02</span>
+                </div>
+                <div class="outfit-card-items">
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>cream adidas trefoil tee</div><span class="link-btn-arrow">→</span></a>
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>baggy mid-wash jeans</div><span class="link-btn-arrow">→</span></a>
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>black canvas crossbody</div><span class="link-btn-arrow">→</span></a>
+                </div>
+            </div>
+
+            <div class="outfit-card">
+                <div class="outfit-card-header">
+                    <span class="outfit-card-title">pilates princess 🩰</span>
+                    <span class="outfit-card-num">03</span>
+                </div>
+                <div class="outfit-card-items">
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>cream lululemon set</div><span class="link-btn-arrow">→</span></a>
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>cream cashmere cardigan</div><span class="link-btn-arrow">→</span></a>
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>cream leather gym tote</div><span class="link-btn-arrow">→</span></a>
+                </div>
+            </div>
+
+            <div class="outfit-card">
+                <div class="outfit-card-header">
+                    <span class="outfit-card-title">soft coquette 🎀</span>
+                    <span class="outfit-card-num">04</span>
+                </div>
+                <div class="outfit-card-items">
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>cream silk slip mini dress</div><span class="link-btn-arrow">→</span></a>
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>cream satin ballet flats</div><span class="link-btn-arrow">→</span></a>
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>delicate pearl necklace</div><span class="link-btn-arrow">→</span></a>
+                </div>
+            </div>
+
+            <div class="outfit-card">
+                <div class="outfit-card-header">
+                    <span class="outfit-card-title">friday night going out 🍸</span>
+                    <span class="outfit-card-num">05</span>
+                </div>
+                <div class="outfit-card-items">
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>cream satin halter top</div><span class="link-btn-arrow">→</span></a>
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>low-rise dark wash jeans</div><span class="link-btn-arrow">→</span></a>
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>black strappy heeled mules</div><span class="link-btn-arrow">→</span></a>
+                </div>
+            </div>
+
+            <div class="outfit-card">
+                <div class="outfit-card-header">
+                    <span class="outfit-card-title">soft summer cafe ✨</span>
+                    <span class="outfit-card-num">06</span>
+                </div>
+                <div class="outfit-card-items">
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>cream cropped knit cardigan</div><span class="link-btn-arrow">→</span></a>
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>cream linen wide-leg trousers</div><span class="link-btn-arrow">→</span></a>
+                    <a class="link-btn" href="#" target="_blank" rel="noopener"><div class="link-btn-label"><span class="platform-dot"></span>woven straw shoulder bag</div><span class="link-btn-arrow">→</span></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- AUTUMN -->
+        <div class="outfits-panel" data-panel="autumn">
+            <div class="season-divider-label">autumn ✦ 26 &mdash; the looks</div>
+            <div class="coming-soon">
+                <div class="coming-soon-title">dropping next</div>
+                <div class="coming-soon-text">layered knits &middot; leather boots &middot; tailored coats</div>
+                <div class="coming-soon-teaser">expect 6+ looks from sept '26</div>
+            </div>
+        </div>
+
+        <!-- WINTER -->
+        <div class="outfits-panel" data-panel="winter">
+            <div class="season-divider-label">winter ✦ 26 &mdash; the looks</div>
+            <div class="coming-soon">
+                <div class="coming-soon-title">coming soon</div>
+                <div class="coming-soon-text">long coats &middot; chunky knits &middot; après-ski</div>
+                <div class="coming-soon-teaser">expect 6+ looks from dec '26</div>
+            </div>
+        </div>
+
+        <!-- SPRING -->
+        <div class="outfits-panel" data-panel="spring">
+            <div class="season-divider-label">spring ✦ 27 &mdash; the looks</div>
+            <div class="coming-soon">
+                <div class="coming-soon-title">coming soon</div>
+                <div class="coming-soon-text">trench coats &middot; ballet flats &middot; pastel knits</div>
+                <div class="coming-soon-teaser">expect 6+ looks from mar '27</div>
+            </div>
+        </div>
+
+        <!-- EMAIL CAPTURE -->
+        <div class="email-block fade-in-up">
+            <div class="email-block-title">the weekly fit drop</div>
+            <div class="email-block-sub">every sunday &middot; 5 fits worth saving</div>
+            <div class="email-block-perks">free: the soft girl uniform checklist on signup</div>
+            <form class="email-form" onsubmit="event.preventDefault(); alert('subscribed ✦ thank you. checklist coming to your inbox shortly'); this.reset();">
+                <input class="email-input" type="email" placeholder="your email" required>
+                <button class="email-btn" type="submit">join</button>
+            </form>
+        </div>
+
+        <div class="footer">
+            © 2026 nat.fits &nbsp;·&nbsp; links may be affiliate
+        </div>
+
+    </div>
+
+    <script>
+        // Season tab switching
+        const cards = document.querySelectorAll('.season-card');
+        const panels = document.querySelectorAll('.outfits-panel');
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const season = card.dataset.season;
+                cards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                panels.forEach(p => {
+                    if (p.dataset.panel === season) {
+                        p.classList.add('active');
+                        setTimeout(() => p.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+                    } else {
+                        p.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // Scroll fade-in animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
